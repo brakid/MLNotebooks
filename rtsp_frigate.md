@@ -14,11 +14,20 @@ bluenviron/mediamtx:1.4.2
 ```
 
 ## Stream webcam to RTSP server
-Mac:
-```ffmpeg -f avfoundation -framerate 30 -i "0" -c:v libx264 -pix_fmt yuv420p -preset ultrafast -b 200k -r 30 -vf scale=640:480 -f rtsp rtsp://<URL>:8554/mystream```
-
 Linux:
-```ffmpeg -f v4l2 -i /dev/video0 -c:v libx264 -pix_fmt yuv420p -preset ultrafast -b:v 600k -f rtsp rtsp:///<URL>:8554/mystream2```
+```
+ffmpeg -f v4l2 -i /dev/video0 -c:v libx264 -pix_fmt yuv420p -preset veryfast -tune zerolatency -r 5 -b:v 600k -video_size 640x480 -f rtsp rtsp://IP:8554/stream
+```
+
+Mac:
+```
+ffmpeg -f avfoundation -framerate 30 -video_size 640x480 -i "0" -r 1 -c:v libx264 -preset veryfast -tune zerolatency -f rtsp rtsp://IP:8554/stream
+```
+
+Windows:
+```
+.\ffmpeg -f dshow -i video="USB Camera" -video_size 640x470 -r 5 -c:v libx264 -preset veryfast -tune zerolatency -f rtsp rtsp://IP:8554/stream
+```
 
 ## Frigate (for object detection & monitoring the streams)
 ```
